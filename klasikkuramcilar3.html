@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endüstri Sosyolojisi - 6. Hafta Vaka Çözümlemesi</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --secondary: #0f766e;
+            --secondary-light: #f0fdfa;
+            --accent: #b45309;
+            --accent-light: #fffbeb;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --error: #b91c1c;
+            --error-bg: #fee2e2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 16px;
+            max-width: 760px;
+            margin: 0 auto;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 24px 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+        }
+
+        header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            font-size: 1.45rem;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 0.92rem;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .case-box {
+            background: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+
+        .case-box p {
+            margin-bottom: 12px;
+        }
+
+        .case-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-tag {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Bölüm 1: Hatırlama ve Kavrama Soruları */
+        .quiz-item {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 18px;
+            margin-bottom: 18px;
+        }
+
+        .quiz-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 0.98rem;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-btn {
+            text-align: left;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 0.92rem;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            line-height: 1.4;
+        }
+
+        .option-btn:hover {
+            background: var(--primary-light);
+            border-color: #93c5fd;
+        }
+
+        .option-btn.selected-correct {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .option-btn.selected-wrong {
+            background: var(--error-bg);
+            border-color: var(--error);
+            color: #7f1d1d;
+        }
+
+        /* Açılır Cevap Kutusu (Details / Summary) */
+        details.answer-reveal {
+            margin-top: 10px;
+            background: var(--primary-light);
+            border-radius: 8px;
+            border: 1px solid #bfdbfe;
+            overflow: hidden;
+        }
+
+        details.answer-reveal summary {
+            padding: 10px 14px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        details.answer-reveal summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.answer-reveal summary::after {
+            content: "▼";
+            font-size: 0.75rem;
+            transition: transform 0.2s;
+        }
+
+        details.answer-reveal[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        .answer-content {
+            padding: 12px 14px;
+            font-size: 0.9rem;
+            background: #ffffff;
+            border-top: 1px solid #bfdbfe;
+            color: #334155;
+        }
+
+        /* Bölüm 2: Açık Uçlu Vaka Çözümlemesi */
+        .analysis-block {
+            margin-bottom: 22px;
+            background: #fafafa;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .analysis-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .theorist-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .badge-marx { background: #fee2e2; color: #991b1b; }
+        .badge-durkheim { background: #dcfce7; color: #166534; }
+        .badge-weber { background: #fef3c7; color: #92400e; }
+
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.93rem;
+            resize: vertical;
+            margin-top: 8px;
+            margin-bottom: 8px;
+            line-height: 1.5;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+        }
+
+        .save-status {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .action-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(15, 118, 110, 0.2);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--text-muted);
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0f172a;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.88rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="badge">Endüstri Sosyolojisi • 6. Hafta</div>
+    <h1>Klasik Kuramcılar: İK Vaka Çözümlemesi</h1>
+    <p>Marx, Durkheim ve Weber perspektifinden modern bir şirketin röntgenini çekin.</p>
+</header>
+
+<!-- VAKA METNİ -->
+<section class="card">
+    <div class="section-title">📋 Örnek Olay: "NovaLojistik ve Teknoloji A.Ş."</div>
+    <div class="case-box">
+        <p><span class="highlight-tag">Şirket Profili:</span> NovaLojistik, son iki yılda hızla büyüyerek 60 çalışandan 450 çalışana ulaşmış bir hızlı teslimat ve yazılım şirketidir. Şirketin web sitesinde kocaman harflerle <em>"Biz bir aileyiz; burada herkes kendi işinin patronudur!"</em> yazmaktadır.</p>
+        
+        <p><span class="highlight-tag">Sahadaki Durum:</span> Depo çalışanları ve kuryeler, "NovaTrack" adlı bir yapay zekâ algoritmasıyla yönetilmektedir. Uygulama; kuryenin hangi siparişi alacağını, hangi sokaktan gideceğini ve kaç saniyede teslimat yapacağını belirler. Yazılım mühendisleri bile ürünün genel tasarımına karışamaz; üst yönetimin belirlediği küçük kod parçalarını yazıp teslim ederler. Kuryeler iyi maaş almalarına rağmen yaptıkları işten hiçbir tatmin duymadıklarını, mesai bitince "gerçek hayatlarının" yeni başladığını söylemektedir.</p>
+
+        <p><span class="highlight-tag">Ofis İçi İlişkiler:</span> Şirket çok hızlı büyüdüğü için kimin kime rapor vereceği ve departmanların nasıl iletişim kuracağı belirsizdir. Yazılım ekibi yeni bir güncelleme yaptığında saha operasyon ekibinin haberi olmamakta, müşteri hizmetleri ise gelen şikâyetleri kime ileteceğini bilememektedir. Ofiste herkes birbirinden kopuk, gergin ve kuralsız bir ortamda çalışmaktadır.</p>
+
+        <p><span class="highlight-tag">İK ve Yönetim Politikası:</span> Yönetime yeni atanan Operasyon Direktörü, bu karmaşayı çözmek için katı kurallar getirmiştir. Artık kuryelerin mola izni bile 4 farklı yöneticinin dijital onayından geçmektedir; kurallar o kadar çoğalmıştır ki işler yürümez hale gelmiştir. Ayrıca şirket içi orta kademe yöneticilik ilanlarında <em>"Sadece X, Y ve Z üniversitelerinin işletme/mühendislik bölümlerinden mezun olanlar başvurabilir"</em> şartı konulmuş; şirketi yıllardır sırtlayan çok yetenekli alaylı çalışanların terfi yolu tamamen kapatılmıştır.</p>
+    </div>
+</section>
+
+<!-- BÖLÜM 1: HATIRLAMA VE KAVRAMA -->
+<section class="card">
+    <div class="section-title">🧠 Bölüm 1: Kavramları Hatırlayalım</div>
+    <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">Önce kendi cevabınızı işaretleyin, ardından alttaki kutucuğa dokunarak kuramsal açıklamayı kontrol edin.</p>
+
+    <!-- Soru 1 -->
+    <div class="quiz-item">
+        <div class="question-text">1. Şirketin web sitesinde <em>"Biz bir aileyiz"</em> sloganını kullanırken arka planda çalışanları saniye saniye algoritmalarla denetlemesi, Karl Marx'ın hangi kavramıyla en doğrudan açıklanır?</div>
+        <div class="options" data-q="1">
+            <button class="option-btn" onclick="checkAnswer(this, false)">A) Mekanik dayanışma ve kolektif bilinç</button>
+            <button class="option-btn" onclick="checkAnswer(this, true)">B) Alt yapı – üst yapı ilişkisi (ekonomik çıkarların ideolojik söylemle meşrulaştırılması)</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">C) Karizmatik otorite ve geleneksel eylem</button>
+        </div>
+        <details class="answer-reveal">
+            <summary>Cevabı ve Açıklamayı Gör</summary>
+            <div class="answer-content">
+                <strong>Doğru Cevap: B</strong><br>
+                Marx'a göre <em>üst yapı</em> (şirket kültürü söylemleri, "biz bir aileyiz" mesajları) havada asılı durmaz; büyük ölçüde <em>alt yapıyı</em> (ekonomik çıkarları, daha fazla çalışma ve daha az itiraz beklentisini) "normal ve sıcak" gösterecek şekilde şekillenir.
+            </div>
+        </details>
+    </div>
+
+    <!-- Soru 2 -->
+    <div class="quiz-item">
+        <div class="question-text">2. Yazılım mühendislerinin ürünün genel tasarımına karışamayıp sadece kendilerine verilen dar kod parçalarını yazması (tasarım–uygulama ayrımı), Marx'ın yabancılaşma türlerinden hangisine girer?</div>
+        <div class="options" data-q="2">
+            <button class="option-btn" onclick="checkAnswer(this, true)">A) Üretim sürecine yabancılaşma</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">B) Meta fetişizmi</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">C) Anomik iş bölümü</button>
+        </div>
+        <details class="answer-reveal">
+            <summary>Cevabı ve Açıklamayı Gör</summary>
+            <div class="answer-content">
+                <strong>Doğru Cevap: A</strong><br>
+                İşin nasıl, hangi sırayla ve hangi bütünlük içinde yapılacağına (tasarım / conception) üst yönetim karar veriyor, çalışana sadece dar bir parçayı uygulamak (execution) kalıyorsa burada <strong>üretim sürecine yabancılaşma</strong> vardır. İş anlamlı ve değerli olsa bile çalışan süreç üzerindeki kontrolünü kaybetmiştir.
+            </div>
+        </details>
+    </div>
+
+    <!-- Soru 3 -->
+    <div class="quiz-item">
+        <div class="question-text">3. NovaLojistik'in 60 kişiden 450 kişiye çok hızlı büyümesi sonucunda departmanların birbirinden kopması ve kimin ne yapacağının belirsizleşmesi Durkheim'a göre nedir?</div>
+        <div class="options" data-q="3">
+            <button class="option-btn" onclick="checkAnswer(this, false)">A) Protestan iş ahlakı</button>
+            <button class="option-btn" onclick="checkAnswer(this, true)">B) Anomik iş bölümü (silo etkisi)</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">C) Rasyonel-yasal otorite</button>
+        </div>
+        <details class="answer-reveal">
+            <summary>Cevabı ve Açıklamayı Gör</summary>
+            <div class="answer-content">
+                <strong>Doğru Cevap: B</strong><br>
+                Durkheim'a göre iş bölümü (departmanlara ayrılma) çok hızlı ilerler ama birimleri birbirine bağlayacak ortak kurallar ve iletişim mekanizmaları henüz oluşmazsa <strong>anomik iş bölümü</strong> doğar. Bugün İK'da buna <em>silo etkisi</em> diyoruz.
+            </div>
+        </details>
+    </div>
+
+    <!-- Soru 4 -->
+    <div class="quiz-item">
+        <div class="question-text">4. Operasyon Direktörünün her işi 4 farklı yöneticinin onayına bağlaması ve kuralların işin kendisinden daha önemli hale gelip sistemi kilitlemesi Weber'in hangi kavramıdır?</div>
+        <div class="options" data-q="4">
+            <button class="option-btn" onclick="checkAnswer(this, false)">A) Tarihsel materyalizm</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">B) Organik dayanışma</button>
+            <button class="option-btn" onclick="checkAnswer(this, true)">C) Rasyonelleşme ve Demir Kafes</button>
+        </div>
+        <details class="answer-reveal">
+            <summary>Cevabı ve Açıklamayı Gör</summary>
+            <div class="answer-content">
+                <strong>Doğru Cevap: C</strong><br>
+                Weber'e göre her kuralın tek başına makul bir sebebi vardır (verimlilik, güvenlik), ama kurallar üst üste bindiğinde ortaya yavaş, anlamını yitirmiş bir labirent çıkar. Weber buna <strong>demir kafes</strong> der: her parça akılcıdır ama bütün giderek akıl dışına çıkar.
+            </div>
+        </details>
+    </div>
+
+    <!-- Soru 5 -->
+    <div class="quiz-item">
+        <div class="question-text">5. Şirket içi terfilerde sadece belirli üniversitelerden mezun olma şartı getirilerek alaylı ama yetenekli çalışanların dışarıda bırakılması Weberci literatürde nasıl adlandırılır?</div>
+        <div class="options" data-q="5">
+            <button class="option-btn" onclick="checkAnswer(this, true)">A) Mesleki kapanma (dışlama stratejisi)</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">B) Artı-değer sömürüsü</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">C) Duygusal eylem</button>
+        </div>
+        <details class="answer-reveal">
+            <summary>Cevabı ve Açıklamayı Gör</summary>
+            <div class="answer-content">
+                <strong>Doğru Cevap: A</strong><br>
+                Belirli diploma, sertifika veya üyelik kriterleri koyarak statü ve gelire erişimi belirli bir grupla sınırlamaya <strong>mesleki kapanma</strong> (Frank Parkin'in ifadesiyle <em>dışlama</em>) denir. Durkheim açısından bakıldığında bu durum aynı zamanda <em>zoraki (dayatılmış) iş bölümüne</em> de yol açar.
+            </div>
+        </details>
+    </div>
+</section>
+
+<!-- BÖLÜM 2: ÖZGÜN VAKA ÇÖZÜMLEMESİ -->
+<section class="card">
+    <div class="section-title">✍️ Bölüm 2: Senin İK Çözümlemen</div>
+    <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
+        Şimdi NovaLojistik'in yeni İK Danışmanı sensin. Aşağıdaki kutulara kendi analizini yaz (yazdıkların telefonunun tarayıcısına otomatik kaydedilir). Yazdıktan sonra "Örnek Çözümleme İpuçları"nı açarak kendi fikrinle karşılaştırabilirsin.
+    </p>
+
+    <!-- Analiz 1 -->
+    <div class="analysis-block">
+        <span class="theorist-badge badge-marx">1. Karl Marx Perspektifi</span>
+        <div class="question-text">Kuryelerin maaşları iyi olmasına rağmen neden "mesai bitince gerçek hayatımız başlıyor" dediklerini ve NovaTrack algoritmasının emek sürecindeki rolünü nasıl açıklarsın?</div>
+        <textarea id="note-marx" placeholder="Buraya kendi yorumunu yaz... (Örn: Ücret yüksek olsa bile kuryeler...)"></textarea>
+        <div class="save-status">
+            <span id="status-marx">Taslak bekleniyor...</span>
+        </div>
+        <details class="answer-reveal">
+            <summary>Örnek Çözümleme İpuçlarını Gör</summary>
+            <div class="answer-content">
+                <strong>Analizde Değinilebilecek Noktalar:</strong><br>
+                • <em>Emek süreci ve kontrol:</em> NovaTrack algoritması 19. yüzyıldaki ustabaşının dijital halidir; işçinin "ağırdan almasını" engellemek için saniyeleri bile denetler.<br>
+                • <em>Kendine yabancılaşma:</em> İş, çalışan için yaratıcı bir tatmin kaynağı olmaktan çıkmış, sadece katlanılan bir zorunluluğa dönüşmüştür.<br>
+                • <em>Çözüm önerisi (İK):</em> Sadece ücret artışı yabancılaşmayı çözmez. Kuryelere rota seçiminde esneklik ve algoritma kararlarına itiraz/geri bildirim hakkı (özerklik) tanınmalıdır.
+            </div>
+        </details>
+    </div>
+
+    <!-- Analiz 2 -->
+    <div class="analysis-block">
+        <span class="theorist-badge badge-durkheim">2. Émile Durkheim Perspektifi</span>
+        <div class="question-text">Şirketteki departmanlar arası kopukluğu (silo etkisini) çözmek için Durkheim'ın "organik dayanışma" fikrinden yola çıkarak nasıl bir İK müdahalesi önerirsin?</div>
+        <textarea id="note-durkheim" placeholder="Buraya kendi yorumunu yaz... (Örn: Farklı birimleri birbirine bağlamak için...)"></textarea>
+        <div class="save-status">
+            <span id="status-durkheim">Taslak bekleniyor...</span>
+        </div>
+        <details class="answer-reveal">
+            <summary>Örnek Çözümleme İpuçlarını Gör</summary>
+            <div class="answer-content">
+                <strong>Analizde Değinilebilecek Noktalar:</strong><br>
+                • <em>Teşhis:</em> Şirkette iş bölümü artmış ama organik dayanışma kurulamamıştır (anomik iş bölümü).<br>
+                • <em>Çözüm önerisi (İK):</em> Farklı uzmanlıkların (yazılım, saha, müşteri hizmetleri) birbirine bağımlı olduğunu fark etmelerini sağlayacak ortak hedefler, çapraz ekip toplantıları ve net iletişim kuralları oluşturulmalıdır. Ayrıca terfilerdeki üniversite şartı kaldırılarak <em>zoraki iş bölümü</em> önlenmeli, adalet tesis edilmelidir.
+            </div>
+        </details>
+    </div>
+
+    <!-- Analiz 3 -->
+    <div class="analysis-block">
+        <span class="theorist-badge badge-weber">3. Max Weber Perspektifi</span>
+        <div class="question-text">Operasyon Direktörünün getirdiği 4 onaylı kural sistemini ve üniversite kısıtlamasını Weber'in "bürokrasi", "demir kafes" ve "mesleki kapanma" kavramlarıyla nasıl eleştirirsin?</div>
+        <textarea id="note-weber" placeholder="Buraya kendi yorumunu yaz... (Örn: Kurallar keyfiliği önlemek için konulsa da...)"></textarea>
+        <div class="save-status">
+            <span id="status-weber">Taslak bekleniyor...</span>
+        </div>
+        <details class="answer-reveal">
+            <summary>Örnek Çözümleme İpuçlarını Gör</summary>
+            <div class="answer-content">
+                <strong>Analizde Değinilebilecek Noktalar:</strong><br>
+                • <em>Bürokrasinin paradoksu:</em> Weber bürokrasiyi keyfiliği önlediği için verimli bulur ama aşırı kuralcılığın insanı <em>demir kafese</em> hapsedip inisiyatifi öldürdüğünü söyler. Mola izni için 4 onay istemek sistemi kilitlemiştir.<br>
+                • <em>Mesleki kapanma:</em> Sadece belirli üniversiteleri şart koşmak, liyakati (yeteneğe göre terfiyi) zedeleyen bir dışlama stratejisidir.<br>
+                • <em>Çözüm önerisi (İK):</em> Onay basamakları sadeleştirilmeli, terfilerde diploma etiketi yerine somut performans ve yetkinlik kriterleri esas alınmalıdır.
+            </div>
+        </details>
+    </div>
+
+    <!-- Kopyalama ve Sıfırlama Butonları -->
+    <div class="action-bar">
+        <button class="btn-primary" onclick="copyAllNotes()">📋 Tüm Çözümlememi Kopyala (Derse / Hocaya Göndermek İçin)</button>
+        <button class="btn-outline" onclick="clearNotes()">🗑️ Yazdıklarımı Temizle</button>
+    </div>
+</section>
+
+<div id="toast" class="toast">Mesaj</div>
+
+<script>
+    // Seçenek kontrolü
+    function checkAnswer(btn, isCorrect) {
+        const parent = btn.parentElement;
+        const buttons = parent.querySelectorAll('.option-btn');
+        buttons.forEach(b => {
+            b.classList.remove('selected-correct', 'selected-wrong');
+        });
+        if (isCorrect) {
+            btn.classList.add('selected-correct');
+        } else {
+            btn.classList.add('selected-wrong');
+        }
+    }
+
+    // LocalStorage otomatik kayıt
+    const fields = ['marx', 'durkheim', 'weber'];
+
+    window.addEventListener('DOMContentLoaded', () => {
+        fields.forEach(field => {
+            const textarea = document.getElementById('note-' + field);
+            const status = document.getElementById('status-' + field);
+            const saved = localStorage.getItem('endu_sos_w6_' + field);
+            if (saved) {
+                textarea.value = saved;
+                status.textContent = '✓ Cihazına kaydedildi';
+            }
+
+            textarea.addEventListener('input', () => {
+                localStorage.setItem('endu_sos_w6_' + field, textarea.value);
+                status.textContent = textarea.value.trim() ? '✓ Otomatik kaydedildi' : 'Taslak bekleniyor...';
+            });
+        });
+    });
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function copyAllNotes() {
+        const marx = document.getElementById('note-marx').value.trim() || "(Boş bırakıldı)";
+        const durkheim = document.getElementById('note-durkheim').value.trim() || "(Boş bırakıldı)";
+        const weber = document.getElementById('note-weber').value.trim() || "(Boş bırakıldı)";
+
+        const fullText = `ENDÜSTRİ SOSYOLOJİSİ - 6. HAFTA VAKA ÇÖZÜMLEMESİ (NovaLojistik)\n` +
+                         `==================================================\n\n` +
+                         `1. KARL MARX PERSPEKTİFİ:\n${marx}\n\n` +
+                         `2. ÉMİLE DURKHEIM PERSPEKTİFİ:\n${durkheim}\n\n` +
+                         `3. MAX WEBER PERSPEKTİFİ:\n${weber}`;
+
+        navigator.clipboard.writeText(fullText).then(() => {
+            showToast("✅ Çözümlemen panoya kopyalandı!");
+        }).catch(() => {
+            showToast("⚠️ Kopyalama başarısız oldu, metni manuel seçebilirsin.");
+        });
+    }
+
+    function clearNotes() {
+        if (confirm("Yazdığın tüm çözümleme notları silinecek. Emin misin?")) {
+            fields.forEach(field => {
+                localStorage.removeItem('endu_sos_w6_' + field);
+                document.getElementById('note-' + field).value = '';
+                document.getElementById('status-' + field).textContent = 'Taslak bekleniyor...';
+            });
+            showToast("🗑️ Notlar temizlendi.");
+        }
+    }
+</script>
+
+</body>
+</html>

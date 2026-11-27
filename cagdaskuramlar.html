@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endüstri Sosyolojisi - 7. Hafta Vaka Çözümlemesi</title>
+    <style>
+        :root {
+            --primary: #4c1d95;
+            --primary-light: #f3e8ff;
+            --secondary: #0f766e;
+            --secondary-light: #f0fdfa;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --error: #b91c1c;
+            --error-bg: #fee2e2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 16px;
+            max-width: 760px;
+            margin: 0 auto;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%);
+            color: white;
+            padding: 24px 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(76, 29, 149, 0.18);
+        }
+
+        header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            font-size: 1.45rem;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 0.92rem;
+            opacity: 0.92;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .case-box {
+            background: #f5f3ff;
+            border-left: 4px solid var(--primary);
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+
+        .case-box p {
+            margin-bottom: 12px;
+        }
+
+        .case-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-tag {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Bölüm 1: Hatırlama ve Kavrama Soruları */
+        .quiz-item {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 18px;
+            margin-bottom: 18px;
+        }
+
+        .quiz-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 0.98rem;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-btn {
+            text-align: left;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 0.92rem;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            line-height: 1.4;
+        }
+
+        .option-btn:hover {
+            background: var(--primary-light);
+            border-color: #c4b5fd;
+        }
+
+        .option-btn.selected-correct {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .option-btn.selected-wrong {
+            background: var(--error-bg);
+            border-color: var(--error);
+            color: #7f1d1d;
+        }
+
+        /* Açılır Cevap Kutusu */
+        details.answer-reveal {
+            margin-top: 10px;
+            background: var(--primary-light);
+            border-radius: 8px;
+            border: 1px solid #ddd6fe;
+            overflow: hidden;
+        }
+
+        details.answer-reveal summary {
+            padding: 10px 14px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        details.answer-reveal summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.answer-reveal summary::after {
+            content: "▼";
+            font-size: 0.75rem;
+            transition: transform 0.2s;
+        }
+
+        details.answer-reveal[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        .answer-content {
+            padding: 12px 14px;
+            font-size: 0.9rem;
+            background: #ffffff;
+            border-top: 1px solid #ddd6fe;
+            color: #334155;
+        }
+
+        /* Bölüm 2: Açık Uçlu Vaka Çözümlemesi */
+        .analysis-block {
+            margin-bottom: 22px;
+            background: #fafafa;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .analysis-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .theorist-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .badge-feminist { background: #fce7f3; color: #9d174d; }
+        .badge-foucault { background: #ede9fe; color: #5b21b6; }
+        .badge-emotional { background: #ffedd5; color: #9a3412; }
+        .badge-bourdieu { background: #dbeafe; color: #1e40af; }
+        .badge-bauman { background: #ccfbf1; color: #115e59; }
+
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.93rem;
+            resize: vertical;
+            margin-top: 8px;
+            margin-bottom: 8px;
+            line-height: 1.5;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+        }
+
+        .save-status {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .action-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(15, 118, 110, 0.2);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--text-muted);
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0f172a;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.88rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="badge">Endüstri Sosyolojisi • 7. Hafta</div>
+    <h1>Çağdaş Kuramlar: İK Vaka Çözümlemesi</h1>
+    <p>Modern ofislerin görünmez iktidar mekanizmalarını İK gözüyle deşifre edin.</p>
+</header>
+
+<!-- VAKA METNİ -->
+<section class="card">
+    <div class="section-title">📋 Örnek Olay: "Aura Wellness & Lüks Konaklama Grubu"</div>
+    <div class="case-box">
+        <p><span class="highlight-tag">Şirket Profili:</span> Aura Wellness, büyük şehirlerde lüks oteller ve spa merkezleri işleten, kendini "yenilikçi ve çalışan dostu" olarak tanıtan bir hizmet şirketidir. Şirketin temel mottosu: <em>"Biz burada iş yapmıyoruz, misafirlerimize mutluluk ve huzur satıyoruz!"</em></p>
+        
+        <p><span class="highlight-tag">Müşteriyle Yüz Yüze Pozisyonlar:</span> Resepsiyon ve misafir ilişkileri departmanında çalışanlardan her koşulda enerjik, bakımlı ve güler yüzlü olmaları beklenmektedir. Hatta çalışanlara oryantasyonda <em>"Sadece gülümsemeyin, misafire yardım etmekten gerçekten mutluluk duyduğunuzu hissedin"</em> eğitimi verilmektedir. İşe alımda teknik bilgiden çok adayın "markanın estetiğine uygun fiziksel görünümü ve diksiyonu" belirleyici olmaktadır.</p>
+
+        <p><span class="highlight-tag">Terfi ve İşe Alım Dinamikleri:</span> Şirketteki spa terapistlerinin ve temizlik görevlilerinin %85'i kadındır; ancak bu kadınların çoğu yıllardır aynı düşük ücretli pozisyonlarda kalırken, son iki yılda işe alınan az sayıdaki erkek terapistin hızla şube müdürlüğüne yükseltildiği görülmektedir. Ayrıca merkez ofis uzman alımlarında teknik sınavlardan tam puan alan taşra üniversitesi mezunu adaylar, mülakatta <em>"Şirket kültürümüze ve ekip enerjimize pek uymadı"</em> denilerek elenmektedir.</p>
+
+        <p><span class="highlight-tag">Uzaktan Çalışma ve Performans Sistemi:</span> Merkez ofis çalışanlarının çoğu "esnek ve proje bazlı" sözleşmelerle evden çalışmaktadır. Şirket bu modeli <em>"Kendi kariyerinin CEO'su ol, özgür çalış!"</em> diyerek pazarlamaktadır. Ancak çalışanların bilgisayarlarında ekran görüntüsü alan "PulseCheck" adlı bir yazılım yüklüdür. Ayrıca her ay çalışanlardan <em>"Bu ay hangi konularda yetersiz kaldın ve kendini geliştirmek için mesai dışında hangi eğitimleri aldın?"</em> başlıklı bir öz-değerlendirme formu doldurmaları istenmektedir. İş hacmi daraldığında ise proje bazlı çalışanların sözleşmeleri tazminatsız feshedilmekte ve kendilerine <em>"Piyasa koşullarına ayak uydurmanız gerekirdi"</em> denilmektedir.</p>
+    </div>
+</section>
+
+<!-- BÖLÜM 1: HATIRLAMA VE KAVRAMA -->
+<section class="card">
+    <div class="section-title">🧠 Bölüm 1: Kavramları Hatırlayalım</div>
+    <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">Önce kendi cevabınızı işaretleyin, ardından alttaki kutucuğa dokunarak kuramsal açıklamayı kontrol edin.</p>
+
+    <!-- Soru 1 -->
+    <div class="quiz-item">
+        <div class="question-text">1. Çalışanlara <em>"Sadece gülümsemeyin, misafire yardım etmekten gerçekten mutluluk duyduğunuzu hissedin"</em> eğitimi verilmesi Arlie Hochschild'in hangi kavramına örnektir?</div>
+        <div class="options" data-q="1">
+            <button class="option-btn" onclick="checkAnswer(this, false)">A) Yüzeysel rol yapma (surface acting)</button>
+            <button class="option-btn" onclick="checkAnswer(this, true)">B) Derin rol yapma (deep acting)</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">C) Erotik sermaye birikimi</button>
+        </div>
+        <details class="answer-reveal">
+            <summary>Cevabı ve Açıklamayı Gör</summary>
+            <div class="answer-content">
+                <strong>Doğru Cevap: B</strong><br>
+                Hochschild'e göre çalışan dışarıdan sadece maske takıyorsa <em>yüzeysel rol yapma</em>, içten içe o duyguyu gerçekten hissetmeye çalışıp kendi duygularını şirketin beklentisine göre yeniden biçimlendiriyorsa <strong>derin rol yapma (deep acting)</strong> söz konusudur.
+            </div>
+        </details>
+    </div>
+
+    <!-- Soru 2 -->
+    <div class="quiz-item">
+        <div class="question-text">2. Kadınların yoğun olduğu spa terapistliği ve temizlik birimlerinde kadınların düşük statülü işlerde sabit kalması, az sayıdaki erkeğin ise hızla müdürlüğe yükselmesi sırasıyla hangi iki feminist kavramla açıklanır?</div>
+        <div class="options" data-q="2">
+            <button class="option-btn" onclick="checkAnswer(this, true)">A) Yapışkan zemin (sticky floor) ve Cam asansör (glass escalator)</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">B) Ev içi emek ve Halo etkisi</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">C) Katı modernite ve Yönetimsellik</button>
+        </div>
+        <details class="answer-reveal">
+            <summary>Cevabı ve Açıklamayı Gör</summary>
+            <div class="answer-content">
+                <strong>Doğru Cevap: A</strong><br>
+                Düşük ücretli ve düşük statülü pozisyonlarda takılıp kalmaya <strong>yapışkan zemin</strong>; kadınların yoğun olduğu mesleklerde çalışan erkeklerin görünmez bir hızla yönetici pozisyonlarına taşınmasına ise <strong>cam asansör</strong> denir.
+            </div>
+        </details>
+    </div>
+
+    <!-- Soru 3 -->
+    <div class="quiz-item">
+        <div class="question-text">3. Teknik sınavlardan tam puan alan adayların mülakatta <em>"Şirket kültürümüze ve ekip enerjimize pek uymadı"</em> denilerek elenmesi Pierre Bourdieu'nün hangi kavramının işe alımdaki gizli etkisini gösterir?</div>
+        <div class="options" data-q="3">
+            <button class="option-btn" onclick="checkAnswer(this, false)">A) Ekonomik sermaye</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">B) Panoptik gözetim</button>
+            <button class="option-btn" onclick="checkAnswer(this, true)">C) Habitus ve Kültürel Sermaye</button>
+        </div>
+        <details class="answer-reveal">
+            <summary>Cevabı ve Açıklamayı Gör</summary>
+            <div class="answer-content">
+                <strong>Doğru Cevap: C</strong><br>
+                Bourdieu'ye göre "kültürel uyum" değerlendirmeleri çoğu zaman adayın gerçek yetkinliğini değil, şirketteki mevcut grupla benzer sınıfsal kodlara, konuşma tarzına ve sosyal referanslara (<strong>habitus</strong>) sahip olup olmadığını ölçer.
+            </div>
+        </details>
+    </div>
+
+    <!-- Soru 4 -->
+    <div class="quiz-item">
+        <div class="question-text">4. Uzaktan çalışanların bilgisayarındaki "PulseCheck" izleme yazılımı ve her ay doldurdukları <em>"Hangi konularda yetersiz kaldın?"</em> formu Michel Foucault'nun hangi iki kavramına karşılık gelir?</div>
+        <div class="options" data-q="4">
+            <button class="option-btn" onclick="checkAnswer(this, true)">A) Dijital Panoptikon ve İtiraf Mekanizması</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">B) Estetik emek ve Sosyal sermaye</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">C) Akışkan modernite ve Bakım emeği</button>
+        </div>
+        <details class="answer-reveal">
+            <summary>Cevabı ve Açıklamayı Gör</summary>
+            <div class="answer-content">
+                <strong>Doğru Cevap: A</strong><br>
+                Ne zaman izlendiğini bilmediği için çalışanın kendi kendini sürekli disipline etmesi <strong>Panoptikon</strong>; öz-değerlendirme formlarıyla kendi eksikliklerini gönüllü olarak yazıya döküp içselleştirmesi ise Foucault'nun <strong>itiraf (confession)</strong> mekanizmasıdır.
+            </div>
+        </details>
+    </div>
+
+    <!-- Soru 5 -->
+    <div class="quiz-item">
+        <div class="question-text">5. Proje bazlı çalışanların sözleşmeleri iş daraldığında tazminatsız feshedilip bunun <em>"Piyasa koşullarına ayak uydurmanız gerekirdi"</em> şeklinde sunulması Ulrich Beck'in hangi tespitini doğrular?</div>
+        <div class="options" data-q="5">
+            <button class="option-btn" onclick="checkAnswer(this, false)">A) Duygusal emeğin ticarileşmesi</button>
+            <button class="option-btn" onclick="checkAnswer(this, true)">B) Risk toplumunda yapısal risklerin bireyselleştirilmesi</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">C) Erotik sermayenin yükselişi</button>
+        </div>
+        <details class="answer-reveal">
+            <summary>Cevabı ve Açıklamayı Gör</summary>
+            <div class="answer-content">
+                <strong>Doğru Cevap: B</strong><br>
+                Ulrich Beck'e göre günümüz <strong>risk toplumunda</strong> ekonomik dalgalanma veya şirket kararları gibi yapısal riskler kurumların üzerinden alınıp bireyin sırtına yüklenir ve toplumsal sorunlar "bireysel yetersizlik" gibi sunulur.
+            </div>
+        </details>
+    </div>
+</section>
+
+<!-- BÖLÜM 2: ÖZGÜN VAKA ÇÖZÜMLEMESİ -->
+<section class="card">
+    <div class="section-title">✍️ Bölüm 2: Senin İK Çözümlemen</div>
+    <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
+        Şimdi Aura Wellness'ın yeni İK Stratejisti sensin. Aşağıdaki kutulara kendi analizini ve İK çözüm önerini yaz (yazdıkların cihazına otomatik kaydedilir). Ardından "Örnek Çözümleme İpuçları"nı açarak kendi yaklaşımınla kıyasla.
+    </p>
+
+    <!-- Analiz 1: Foucault -->
+    <div class="analysis-block">
+        <span class="theorist-badge badge-foucault">1. Michel Foucault Perspektifi</span>
+        <div class="question-text">Şirketin <em>"Kendi kariyerinin CEO'su ol!"</em> sloganı ile çalışanların mesai dışında kendi paralarıyla eğitim almalarını teşvik etmesini "yönetimsellik" ve "kendi kendinin girişimcisi" kavramlarıyla nasıl açıklarsın?</div>
+        <textarea id="note-foucault" placeholder="Buraya kendi yorumunu yaz... (Örn: Şirket doğrudan emir vermek yerine...)"></textarea>
+        <div class="save-status">
+            <span id="status-foucault">Taslak bekleniyor...</span>
+        </div>
+        <details class="answer-reveal">
+            <summary>Örnek Çözümleme İpuçlarını Gör</summary>
+            <div class="answer-content">
+                <strong>Analizde Değinilebilecek Noktalar:</strong><br>
+                • <em>Sorumluluğun devri:</em> Şirket, eğitimin ve gelişimin maliyetini ve zaman yükünü çalışanın üzerine yıkmakta, çalışan ise bunu kendi özgür kariyer yatırımı sanmaktadır.<br>
+                • <em>İK Müdahalesi:</em> Mesai dışı eğitim beklentisi kaldırılmalı, gelişim eğitimleri mesai saatleri içinde ve şirket bütçesiyle karşılanmalıdır.
+            </div>
+        </details>
+    </div>
+
+    <!-- Analiz 2: Duygusal ve Estetik Emek -->
+    <div class="analysis-block">
+        <span class="theorist-badge badge-emotional">2. Hochschild & Estetik Emek / Erotik Sermaye</span>
+        <div class="question-text">Resepsiyon alımlarında "fiziksel görünüm ve diksiyonun" teknik bilginin önüne geçmesi işe alımda hangi önyargıya yol açar ve çalışanlarda nasıl bir tükenmişlik yaratır?</div>
+        <textarea id="note-emotional" placeholder="Buraya kendi yorumunu yaz... (Örn: Vitrin rollerde estetik emek beklentisi...)"></textarea>
+        <div class="save-status">
+            <span id="status-emotional">Taslak bekleniyor...</span>
+        </div>
+        <details class="answer-reveal">
+            <summary>Örnek Çözümleme İpuçlarını Gör</summary>
+            <div class="answer-content">
+                <strong>Analizde Değinilebilecek Noktalar:</strong><br>
+                • <em>Halo etkisi ve ayrımcılık:</em> Fiziksel çekicilik (erotik sermaye), adayın iş yetkinliğinin de yüksek olduğu yanılgısına yol açarak eşit yetenekteki adayların elenmesine neden olur.<br>
+                • <em>Duygusal yabancılaşma:</em> Sürekli pozitiflik zorunluluğu çalışanın kendi gerçek duygularından kopmasına (duygusal tükenmeye) yol açar.<br>
+                • <em>İK Müdahalesi:</em> Yapılandırılmış, nesnel yetkinlik bazlı mülakat soruları kullanılmalı ve çalışanlara duygusal deşarj/dinlenme alanları tanınmalıdır.
+            </div>
+        </details>
+    </div>
+
+    <!-- Analiz 3: Bourdieu & Feminist Kuram -->
+    <div class="analysis-block">
+        <span class="theorist-badge badge-bourdieu">3. Bourdieu & Feminist Kuram Perspektifi</span>
+        <div class="question-text">Hem kadın terapistlerin müdürlüğe yükselememesini hem de taşra üniversitesi mezunlarının "kültüre uymadı" diye elenmesini birlikte düşündüğünde, Aura Wellness'ın terfi ve işe alım sistemini nasıl yeniden tasarlarsın?</div>
+        <textarea id="note-bourdieu" placeholder="Buraya kendi yorumunu yaz... (Örn: Kültürel uyum yerine kültürel katkı...)"></textarea>
+        <div class="save-status">
+            <span id="status-bourdieu">Taslak bekleniyor...</span>
+        </div>
+        <details class="answer-reveal">
+            <summary>Örnek Çözümleme İpuçlarını Gör</summary>
+            <div class="answer-content">
+                <strong>Analizde Değinilebilecek Noktalar:</strong><br>
+                • <em>Bourdieu:</em> "Kültürel uyum" (culture fit) kriteri sınıfsal habitusu ödüllendirir. Bunun yerine farklı bakış açılarını değer gören <strong>"kültürel katkı" (culture add)</strong> ve kör özgeçmiş (blind CV) uygulamasına geçilmelidir.<br>
+                • <em>Feminist Kuram:</em> Cam asansör ve yapışkan zemin etkisini kırmak için terfi havuzlarında cinsiyet kotası/şeffaf terfi kriterleri uygulanmalı, kadın çalışanlara liderlik mentorluğu sunulmalıdır.
+            </div>
+        </details>
+    </div>
+
+    <!-- Analiz 4: Bauman & Beck -->
+    <div class="analysis-block">
+        <span class="theorist-badge badge-bauman">4. Bauman & Beck Perspektifi</span>
+        <div class="question-text">Şirketin "esnek ve proje bazlı çalışma" adı altında sunduğu güvencesiz sözleşmeleri (prekarite) Bauman'ın "akışkan modernite" kavramıyla nasıl yorumlarsın?</div>
+        <textarea id="note-bauman" placeholder="Buraya kendi yorumunu yaz... (Örn: Esneklik söylemi aslında...)"></textarea>
+        <div class="save-status">
+            <span id="status-bauman">Taslak bekleniyor...</span>
+        </div>
+        <details class="answer-reveal">
+            <summary>Örnek Çözümleme İpuçlarını Gör</summary>
+            <div class="answer-content">
+                <strong>Analizde Değinilebilecek Noktalar:</strong><br>
+                • <em>Maskelenmiş güvencesizlik:</em> Akışkan istihdamda "esneklik" özgürlük gibi sunulsa da aslında şirketin sosyal güvenlik, kıdem ve iş güvencesi sorumluluğundan kaçması anlamına gelir.<br>
+                • <em>İK Müdahalesi:</em> Sürekli nitelik taşıyan pozisyonlar proje bazlı sözleşmelerle değil, güvenceli ve kadrolu sözleşmelerle istihdam edilmelidir.
+            </div>
+        </details>
+    </div>
+
+    <!-- Kopyalama ve Sıfırlama Butonları -->
+    <div class="action-bar">
+        <button class="btn-primary" onclick="copyAllNotes()">📋 Tüm Çözümlememi Kopyala (Derse / Hocaya Göndermek İçin)</button>
+        <button class="btn-outline" onclick="clearNotes()">🗑️ Yazdıklarımı Temizle</button>
+    </div>
+</section>
+
+<div id="toast" class="toast">Mesaj</div>
+
+<script>
+    // Seçenek kontrolü
+    function checkAnswer(btn, isCorrect) {
+        const parent = btn.parentElement;
+        const buttons = parent.querySelectorAll('.option-btn');
+        buttons.forEach(b => {
+            b.classList.remove('selected-correct', 'selected-wrong');
+        });
+        if (isCorrect) {
+            btn.classList.add('selected-correct');
+        } else {
+            btn.classList.add('selected-wrong');
+        }
+    }
+
+    // LocalStorage otomatik kayıt
+    const fields = ['foucault', 'emotional', 'bourdieu', 'bauman'];
+
+    window.addEventListener('DOMContentLoaded', () => {
+        fields.forEach(field => {
+            const textarea = document.getElementById('note-' + field);
+            const status = document.getElementById('status-' + field);
+            const saved = localStorage.getItem('endu_sos_w7_' + field);
+            if (saved) {
+                textarea.value = saved;
+                status.textContent = '✓ Cihazına kaydedildi';
+            }
+
+            textarea.addEventListener('input', () => {
+                localStorage.setItem('endu_sos_w7_' + field, textarea.value);
+                status.textContent = textarea.value.trim() ? '✓ Otomatik kaydedildi' : 'Taslak bekleniyor...';
+            });
+        });
+    });
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function copyAllNotes() {
+        const foucault = document.getElementById('note-foucault').value.trim() || "(Boş bırakıldı)";
+        const emotional = document.getElementById('note-emotional').value.trim() || "(Boş bırakıldı)";
+        const bourdieu = document.getElementById('note-bourdieu').value.trim() || "(Boş bırakıldı)";
+        const bauman = document.getElementById('note-bauman').value.trim() || "(Boş bırakıldı)";
+
+        const fullText = `ENDÜSTRİ SOSYOLOJİSİ - 7. HAFTA VAKA ÇÖZÜMLEMESİ (Aura Wellness)\n` +
+                         `========================================================\n\n` +
+                         `1. MICHEL FOUCAULT PERSPEKTİFİ:\n${foucault}\n\n` +
+                         `2. DUYGUSAL / ESTETİK EMEK & EROTİK SERMAYE:\n${emotional}\n\n` +
+                         `3. BOURDIEU & FEMİNİST KURAM PERSPEKTİFİ:\n${bourdieu}\n\n` +
+                         `4. BAUMAN & BECK PERSPEKTİFİ:\n${bauman}`;
+
+        navigator.clipboard.writeText(fullText).then(() => {
+            showToast("✅ Çözümlemen panoya kopyalandı!");
+        }).catch(() => {
+            showToast("⚠️ Kopyalama başarısız oldu, metni manuel seçebilirsin.");
+        });
+    }
+
+    function clearNotes() {
+        if (confirm("Yazdığın tüm çözümleme notları silinecek. Emin misin?")) {
+            fields.forEach(field => {
+                localStorage.removeItem('endu_sos_w7_' + field);
+                document.getElementById('note-' + field).value = '';
+                document.getElementById('status-' + field).textContent = 'Taslak bekleniyor...';
+            });
+            showToast("🗑️ Notlar temizlendi.");
+        }
+    }
+</script>
+
+</body>
+</html>
